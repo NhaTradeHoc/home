@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Note: Bitcoin nhiều khả năng đã tạo đáy trung hạn - 27/11/2026</title>
+    <meta name="description" content="Quick Note 27/11/2026 của Nhà Trade Học, cập nhật nối tiếp Báo cáo chiến lược Vàng & Bitcoin tháng 11/2026: BTC quét thanh khoản dưới 57.6K rồi rút chân, đóng tuần trên Demand 59.4K. Xác nhận đảo chiều khi phá 64.4K, mục tiêu tối thiểu 75.5K.">
+    <meta property="og:title" content="Quick Note: BTC nhiều khả năng đã tạo đáy trung hạn | Nhà Trade Học">
+    <meta property="og:description" content="Lấy thanh khoản 57.6K + bẫy phe bán trên khung tuần. Xác nhận đảo chiều khi phá 64.4K, mục tiêu tối thiểu 75.5K.">
+    <meta property="og:image" content="qn1126_btc_1d.webp">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'trade-blue': '#00167c',
+                        'trade-light-blue': '#1e40af',
+                        'trade-dark': '#020617',
+                        'trade-yellow': '#ffdf2b',
+                        'trade-white': '#ffffff',
+                        'report-bg': '#f8fafc',
+                    },
+                    fontFamily: {
+                        sans: ['Manrope', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    boxShadow: {
+                        'brutal': '4px 4px 0px 0px rgba(0, 22, 124, 1)',
+                        'card': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+                        'brutal-yellow': '4px 4px 0px 0px #ffdf2b',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; scroll-padding-top: 140px; }
+        body { overflow-x: hidden; }
+        strong { color: #00167c; font-weight: 700; }
+
+        /* ===== HERO ===== */
+        .hero { background: linear-gradient(135deg, #00167c 0%, #000d4a 55%, #020617 100%); }
+        .orb { position: absolute; border-radius: 9999px; pointer-events: none; }
+        .orb-btc { background: radial-gradient(circle, rgba(247,147,26,.30) 0%, rgba(247,147,26,0) 70%); }
+        .orb-green { background: radial-gradient(circle, rgba(34,197,94,.22) 0%, rgba(34,197,94,0) 70%); }
+        .hero-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.8s .4s cubic-bezier(.6,.1,.2,1) forwards; }
+        .glow-red { filter: drop-shadow(0 0 6px rgba(239,68,68,.7)); }
+        .glow-green { filter: drop-shadow(0 0 6px rgba(34,197,94,.8)); }
+        .hero-line-2 { animation-delay: 2.6s; animation-duration: 1.8s; }
+        @keyframes draw { to { stroke-dashoffset: 0; } }
+        .fade-up { opacity: 0; transform: translateY(18px); animation: fadeUp .8s cubic-bezier(.2,.7,.2,1) forwards; }
+        @keyframes fadeUp { to { opacity: 1; transform: none; } }
+        .d1 { animation-delay: .1s } .d2 { animation-delay: .25s } .d3 { animation-delay: .4s } .d4 { animation-delay: .55s }
+        .live-dot { width: 8px; height: 8px; border-radius: 9999px; background: #22c55e; box-shadow: 0 0 0 0 rgba(34,197,94,.7); animation: pulse 1.8s infinite; }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,.7) } 70% { box-shadow: 0 0 0 10px rgba(34,197,94,0) } 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0) } }
+
+        /* ===== SCROLL REVEAL ===== */
+        .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+        .reveal.in { opacity: 1; transform: none; }
+        .reveal-stagger > * { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
+        .reveal-stagger.in > * { opacity: 1; transform: none; }
+        .reveal-stagger.in > *:nth-child(2) { transition-delay: .1s } .reveal-stagger.in > *:nth-child(3) { transition-delay: .2s }
+        .reveal-stagger.in > *:nth-child(4) { transition-delay: .3s }
+        .bar { width: 0; transition: width 1.2s cubic-bezier(.2,.7,.2,1); }
+        .in .bar { width: var(--w); }
+
+        /* ===== PROGRESS + SECTION NAV ===== */
+        #progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: linear-gradient(90deg, #ffdf2b, #f97316, #22c55e); z-index: 60; }
+        .chip-nav a.active { background: #00167c; color: #ffdf2b; border-color: #00167c; }
+        .chip-nav::-webkit-scrollbar { display: none; }
+
+        /* ===== CONTENT ===== */
+        .section-title { display: flex; align-items: center; font-size: 1.4rem; font-weight: 800; color: #00167c; margin-top: 3.5rem; margin-bottom: 1.5rem; padding-bottom: .6rem; border-bottom: 3px solid #ffdf2b; text-transform: uppercase; line-height: 1.25; }
+        .section-number { background: #00167c; color: #ffdf2b; min-width: 2.1rem; height: 2.1rem; display: flex; align-items: center; justify-content: center; border-radius: 4px; margin-right: .75rem; font-size: 1.05rem; }
+        .sub-title { font-weight: 800; font-size: 1.05rem; color: #00167c; text-transform: uppercase; border-left: 4px solid #00167c; padding-left: .75rem; margin: 2rem 0 1rem; }
+        .highlight-quote { border-left: 4px solid #ffdf2b; background: #fffbeb; padding: 1.25rem 1.5rem; font-style: italic; font-family: 'Merriweather', serif; color: #00167c; margin: 1.5rem 0; }
+        .status { padding: 2px 8px; border-radius: 4px; font-weight: 700; font-size: .72rem; border: 1px solid; display: inline-block; white-space: nowrap; letter-spacing: .02em; }
+        .status-negative { background: #fee2e2; color: #991b1b; border-color: #991b1b; }
+        .status-positive { background: #dcfce7; color: #166534; border-color: #166534; }
+        .status-weak { background: #ffedd5; color: #9a3412; border-color: #9a3412; }
+        .tag { font-size: .62rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 2px 6px; border-radius: 3px; vertical-align: middle; }
+        .tag-fact { background: #e0e7ff; color: #00167c; }
+        .tag-view { background: #fef3c7; color: #92400e; }
+        .data-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: .5rem; padding: 1rem 1.1rem; }
+        .kpi { position: relative; overflow: hidden; border-radius: .75rem; padding: 1.1rem 1.1rem 1rem; background: #fff; border: 1px solid #e2e8f0; box-shadow: 0 4px 14px -6px rgba(0,22,124,.18); transition: transform .3s, box-shadow .3s; }
+        .kpi:hover { transform: translateY(-4px); box-shadow: 0 14px 28px -12px rgba(0,22,124,.35); }
+        .kpi::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--accent, #00167c); }
+        .report-img { width: 100%; height: auto; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0,0,0,.1); margin: 1rem 0 .5rem; cursor: zoom-in; transition: transform .25s; }
+        .report-img:hover { transform: scale(1.01); }
+        .caption { font-size: .78rem; color: #64748b; text-align: center; margin-bottom: 1.25rem; }
+        .plan-card { border-radius: .75rem; border: 1px solid #e2e8f0; background: #fff; overflow: hidden; transition: transform .3s, box-shadow .3s; }
+        .plan-card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px -14px rgba(0,22,124,.35); }
+        .lv { font-family: 'JetBrains Mono', monospace; font-weight: 700; }
+        ul.dash { list-style: none; padding-left: 0; }
+        ul.dash li { position: relative; padding-left: 1.1rem; margin-bottom: .55rem; }
+        ul.dash li::before { content: ""; position: absolute; left: 0; top: .62em; width: .5rem; height: 2px; background: #ffdf2b; }
+        .step-num { flex-shrink: 0; width: 2rem; height: 2rem; border-radius: 9999px; background: #00167c; color: #ffdf2b; font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: .85rem; }
+
+        /* Price ladder */
+        .ladder-row { display: grid; grid-template-columns: 6.5rem 1fr 5.5rem; align-items: center; gap: .75rem; padding: .55rem .75rem; border-radius: .4rem; font-size: .85rem; }
+        .ladder-row + .ladder-row { margin-top: .35rem; }
+        .ladder-now { background: #00167c; color: #fff; }
+        .ladder-now strong { color: #ffdf2b; }
+
+        /* Lightbox */
+        .lightbox { display: none; position: fixed; z-index: 9999; inset: 0; background: rgba(0,0,0,.95); justify-content: center; align-items: center; padding: 20px; backdrop-filter: blur(5px); }
+        .lightbox.active { display: flex; animation: lbIn .3s ease; }
+        .lightbox-content { max-width: 95%; max-height: 95%; object-fit: contain; border-radius: 4px; }
+        .lightbox-close { position: absolute; top: 20px; right: 30px; color: #fff; font-size: 40px; cursor: pointer; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(255,255,255,.1); }
+        .lightbox-close:hover { background: rgba(255,255,255,.2); color: #ffdf2b; }
+        @keyframes lbIn { from { opacity: 0 } to { opacity: 1 } }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            .reveal, .reveal-stagger > *, .fade-up { opacity: 1 !important; transform: none !important; }
+            .bar { width: var(--w) !important; }
+            .hero-line { stroke-dashoffset: 0 !important; }
+        }
+    </style>
+</head>
+<body class="bg-report-bg text-gray-800 font-sans antialiased">
+    <div id="progress"></div>
+
+    <!-- Navigation (header đồng bộ toàn site) -->
+    <nav id="navbar" class="fixed top-0 inset-x-0 w-full z-50 bg-trade-blue/90 backdrop-blur-md border-b border-white/10 shadow-2xl" data-nth-header="v2">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <a href="index.html" class="flex-shrink-0 flex items-center">
+                    <span class="font-extrabold text-xl sm:text-2xl tracking-wider uppercase text-white">Nhà Trade Học</span>
+                </a>
+                <div class="hidden lg:flex space-x-10 items-center">
+                    <a href="index.html#hoan-phi" class="text-sm uppercase tracking-widest text-white hover:text-trade-yellow transition-colors duration-300 relative group">Hoàn Phí<span class="absolute -bottom-2 left-0 h-0.5 bg-trade-yellow transition-all duration-300 w-0 group-hover:w-full"></span></a>
+                    <a href="index.html#khoa-hoc" class="text-sm uppercase tracking-widest text-white hover:text-trade-yellow transition-colors duration-300 relative group">Khóa Học<span class="absolute -top-1.5 -right-3 w-2 h-2 bg-trade-yellow rounded-full animate-pulse"></span><span class="absolute -bottom-2 left-0 h-0.5 bg-trade-yellow transition-all duration-300 w-0 group-hover:w-full"></span></a>
+                    <a href="index.html#dich-vu" class="text-sm uppercase tracking-widest text-white hover:text-trade-yellow transition-colors duration-300 relative group">Dịch Vụ<span class="absolute -bottom-2 left-0 h-0.5 bg-trade-yellow transition-all duration-300 w-0 group-hover:w-full"></span></a>
+                    <a href="kien-thuc.html" aria-current="page" class="text-sm uppercase tracking-widest text-trade-yellow transition-colors duration-300 relative group">Kiến Thức<span class="absolute -bottom-2 left-0 h-0.5 bg-trade-yellow transition-all duration-300 w-full"></span></a>
+                    <a href="https://t.me/nhatradehocspace" target="_blank" rel="noopener" class="px-6 py-2 border border-trade-yellow text-trade-yellow hover:bg-trade-yellow hover:text-trade-blue transition-all duration-300 font-bold text-sm uppercase shadow-[4px_4px_0px_0px_rgba(255,255,255,0.2)] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px]"><i class="fa-brands fa-telegram mr-2"></i>Cộng Đồng</a>
+                </div>
+                <button id="mobile-menu-btn" type="button" aria-label="Mở menu" aria-controls="mobile-menu" aria-expanded="false" class="lg:hidden text-trade-yellow hover:text-white focus:outline-none p-2 -mr-2">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden lg:hidden bg-trade-blue border-b border-white/10">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="index.html#hoan-phi" class="block px-3 py-3 text-base font-bold uppercase tracking-wider text-white border-transparent hover:text-trade-yellow hover:border-trade-yellow border-l-2 pl-4">Hoàn Phí</a>
+                <a href="index.html#khoa-hoc" class="block px-3 py-3 text-base font-bold uppercase tracking-wider text-white border-transparent hover:text-trade-yellow hover:border-trade-yellow border-l-2 pl-4">Khóa Học <span class="ml-2 text-[10px] font-black bg-trade-yellow text-trade-blue px-1.5 py-0.5 align-middle">HOT</span></a>
+                <a href="index.html#dich-vu" class="block px-3 py-3 text-base font-bold uppercase tracking-wider text-white border-transparent hover:text-trade-yellow hover:border-trade-yellow border-l-2 pl-4">Dịch Vụ</a>
+                <a href="kien-thuc.html" aria-current="page" class="block px-3 py-3 text-base font-bold uppercase tracking-wider text-trade-yellow border-trade-yellow border-l-2 pl-4">Kiến Thức</a>
+                <a href="https://t.me/nhatradehocspace" target="_blank" rel="noopener" class="block mt-4 px-3 py-3 text-center border border-trade-yellow text-trade-yellow font-bold uppercase"><i class="fa-brands fa-telegram mr-2"></i>Tham Gia Cộng Đồng</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <header class="hero pt-32 pb-24 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#ffdf2b 1px, transparent 1px); background-size: 22px 22px;"></div>
+        <div class="orb orb-btc w-[28rem] h-[28rem] -right-24 -top-24"></div>
+        <div class="orb orb-green w-96 h-96 -left-24 -bottom-40"></div>
+
+        <!-- Animated: downtrend → liquidity sweep → reversal -->
+        <svg class="absolute inset-x-0 bottom-0 w-full h-48 md:h-64 opacity-60 pointer-events-none" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true">
+            <path class="hero-line glow-red" pathLength="1" fill="none" stroke="#ef4444" stroke-width="3"
+                d="M0,30 L70,55 L120,45 L180,80 L230,70 L290,110 L340,98 L400,140 L450,128 L510,170 L560,160 L620,198 L660,190 L700,250 L720,205"/>
+            <path class="hero-line hero-line-2 glow-green" pathLength="1" fill="none" stroke="#22c55e" stroke-width="3"
+                d="M720,205 L760,185 L790,225 L830,178 L880,150 L920,165 L980,118 L1040,96 L1100,70 L1200,40"/>
+        </svg>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex items-center gap-2 mb-4 fade-up d1">
+                <span class="live-dot"></span>
+                <span class="text-trade-yellow font-bold uppercase tracking-[0.25em] text-xs">Quick Note · 27/11/2026 · Cập nhật Báo cáo T11</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl md:text-6xl font-black uppercase leading-[1.08] fade-up d2">
+                Bitcoin nhiều khả năng<br>đã tạo <span class="text-trade-yellow">đáy trung hạn</span>
+            </h1>
+            <p class="mt-5 text-base md:text-lg text-gray-300 max-w-2xl font-light leading-relaxed fade-up d3">
+                Nến tuần đâm thủng đáy 57.6K rồi rút chân, đóng cửa trên vùng Demand 1W 59.4K. Phe bán bị bẫy. Khung ngày đã cho đủ ba tín hiệu xác nhận hành vi lấy thanh khoản. Phá <strong class="text-trade-yellow">64.4K</strong> là xác nhận đảo chiều, mục tiêu tối thiểu <strong class="text-trade-yellow">75.5K</strong>.
+            </p>
+
+            <div class="mt-10 grid grid-cols-2 md:grid-cols-4 gap-6 text-sm border-t border-white/20 pt-6 fade-up d4">
+                <div>
+                    <span class="block text-gray-400 text-xs uppercase">Ngày phát hành</span>
+                    <span class="font-mono font-bold">27/11/2026</span>
+                </div>
+                <div>
+                    <span class="block text-gray-400 text-xs uppercase">Loại bài</span>
+                    <span class="font-bold">Quick Note · Nối tiếp báo cáo tháng</span>
+                </div>
+                <div>
+                    <span class="block text-gray-400 text-xs uppercase">ID</span>
+                    <span class="font-mono">QN-BTC-271126</span>
+                </div>
+                <div>
+                    <span class="block text-gray-400 text-xs uppercase">Trọng tâm</span>
+                    <span class="font-bold text-trade-yellow">Đáy trung hạn · Mục tiêu 75.5K</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section chip nav -->
+    <div class="sticky top-20 z-40 bg-white/90 backdrop-blur border-b border-gray-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="chip-nav relative flex gap-2 overflow-x-auto py-3 text-xs font-bold uppercase tracking-wider" style="scrollbar-width:none">
+                <a href="#summary" class="shrink-0 px-3 py-1.5 border border-gray-200 rounded-full text-gray-500 hover:text-trade-blue transition-colors">1 · Tóm tắt</a>
+                <a href="#weekly" class="shrink-0 px-3 py-1.5 border border-gray-200 rounded-full text-gray-500 hover:text-trade-blue transition-colors">2 · Khung tuần</a>
+                <a href="#daily" class="shrink-0 px-3 py-1.5 border border-gray-200 rounded-full text-gray-500 hover:text-trade-blue transition-colors">3 · Khung ngày</a>
+                <a href="#plan" class="shrink-0 px-3 py-1.5 border border-gray-200 rounded-full text-gray-500 hover:text-trade-blue transition-colors">4 · Kịch bản & Kế hoạch</a>
+            </div>
+        </div>
+    </div>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 relative z-20">
+        <div class="bg-white rounded-lg shadow-card p-4 sm:p-6 md:p-12 mb-12">
+
+            <p class="text-xs text-gray-500 bg-gray-50 border border-gray-200 rounded p-3 mb-2">
+                <i class="fa-solid fa-circle-info text-trade-blue mr-1"></i>
+                Quick Note là bản cập nhật ngắn, đọc nối tiếp <a href="report1126.html" class="font-bold text-trade-blue underline">Báo cáo chiến lược Vàng &amp; Bitcoin tháng 11/2026</a>. Quy ước như báo cáo tháng: <span class="tag tag-fact">Dữ kiện</span> là giá và mốc đọc từ biểu đồ; <span class="tag tag-view">Nhận định</span> là quan điểm và kịch bản của Nhà Trade Học. Giá tham chiếu BTCUSD.P (Binance), chốt lúc 09:39 ngày 27/11/2026 (UTC+7).
+            </p>
+
+            <!-- ===================== 1. TÓM TẮT ===================== -->
+            <section id="summary">
+                <div class="section-title reveal"><span class="section-number">1</span>Tóm tắt</div>
+
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mb-6 reveal-stagger" data-reveal>
+                    <div class="kpi" style="--accent:#f7931a">
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-gray-500">Giá hiện tại</div>
+                        <div class="text-2xl md:text-3xl font-black text-trade-blue mt-1 font-mono"><span class="countup" data-to="61517.8" data-dec="1" data-sep="1">61,517.8</span></div>
+                        <div class="text-xs text-gray-500 mt-1">Nến ngày +1.73%</div>
+                    </div>
+                    <div class="kpi" style="--accent:#a855f7">
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-gray-500">Xác nhận đảo chiều</div>
+                        <div class="text-2xl md:text-3xl font-black text-purple-700 mt-1 font-mono">64.4K</div>
+                        <div class="text-xs text-gray-500 mt-1">Cách giá ≈ +4.7%</div>
+                    </div>
+                    <div class="kpi" style="--accent:#16a34a">
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-gray-500">Mục tiêu tối thiểu</div>
+                        <div class="text-2xl md:text-3xl font-black text-green-700 mt-1 font-mono">75.5K</div>
+                        <div class="text-xs text-gray-500 mt-1">Cách giá ≈ +22.7%</div>
+                    </div>
+                    <div class="kpi" style="--accent:#ef4444">
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-gray-500">Vùng phải giữ</div>
+                        <div class="text-2xl md:text-3xl font-black text-red-600 mt-1 font-mono">58.5–59.4K</div>
+                        <div class="text-xs text-gray-500 mt-1">Demand 1D · Demand 1W</div>
+                    </div>
+                </div>
+                <p class="text-[11px] text-gray-400 -mt-3 mb-6">Khoảng cách % do Nhà Trade Học tự tính từ giá 61,517.8.</p>
+
+                <div class="highlight-quote text-lg md:text-xl text-center font-bold reveal">
+                    "Đáy thường được tạo ra ở nơi phe bán tự tin nhất: ngay dưới một đáy cũ."
+                </div>
+
+                <h3 class="sub-title reveal">Từ báo cáo tháng 11 đến hôm nay</h3>
+                <div class="relative pl-6 border-l-2 border-trade-yellow space-y-5 mb-6 reveal-stagger" data-reveal>
+                    <div>
+                        <span class="absolute -left-[7px] w-3 h-3 rounded-full bg-red-500 mt-1.5"></span>
+                        <span class="lv text-trade-blue">02/11</span> · <strong>Báo cáo tháng 11:</strong> quan điểm <span class="status status-negative">TIÊU CỰC</span>. Kịch bản ưu tiên là quét thanh khoản ~75K rồi về vùng Demand 1W 64.8–66.9K. Báo cáo cũng đặt nguyên tắc: <em>không bắt đáy trước khi có nến tuần rút chân dài hoặc đóng cửa lấy lại vùng.</em>
+                    </div>
+                    <div>
+                        <span class="absolute -left-[7px] w-3 h-3 rounded-full bg-orange-500 mt-1.5"></span>
+                        <span class="lv text-trade-blue">Tháng 11</span> · <span class="tag tag-fact">Dữ kiện</span> Giá đi xuyên qua cả hai mục tiêu giảm (75.5K và 67K), thủng đáy cục bộ 57.6K và chạm vùng quanh 55K.
+                    </div>
+                    <div>
+                        <span class="absolute -left-[7px] w-3 h-3 rounded-full bg-green-500 mt-1.5"></span>
+                        <span class="lv text-trade-blue">27/11</span> · <strong>Quick Note này:</strong> điều kiện "nến tuần rút chân + đóng cửa lấy lại vùng" đã xuất hiện. Quan điểm chuyển sang <span class="status status-positive">TÍCH CỰC · CHỜ XÁC NHẬN</span>.
+                    </div>
+                </div>
+
+                <div class="rounded-lg p-6 border-l-4 border-orange-500 bg-gradient-to-br from-orange-50 to-white border border-orange-100 reveal">
+                    <div class="flex flex-wrap justify-between items-start gap-2 mb-3">
+                        <h4 class="font-black text-orange-700 uppercase">Bitcoin · Quan điểm cập nhật</h4>
+                        <span class="status status-positive">ĐÁY TRUNG HẠN · CHỜ PHÁ 64.4K</span>
+                    </div>
+                    <p class="text-sm mb-3"><strong>Luận điểm:</strong> Khung tuần cho tín hiệu lấy thanh khoản và bẫy phe bán dưới 57.6K. Khung ngày xác nhận bằng ba cây nến liên tiếp: nến rút chân đóng tăng, nến tăng đóng trên đỉnh cây trước, và nến kiểm định lại tiếp tục rút chân. Phe mua đã bảo vệ thành công vùng Demand <span class="lv">58.5–59.4K</span>. Mục tiêu tối thiểu <span class="lv">75,500</span> là vùng nguyên nhân của cú sập đã đẩy giá về 55K.</p>
+                    <p class="text-sm mb-2"><strong>Hành động:</strong> Đóng hoặc bảo vệ các vị thế bán còn lại từ báo cáo tháng 11. Có hai cách vào lệnh mua, cùng mục tiêu tối thiểu <span class="lv">75,500</span>:</p>
+                    <ul class="dash text-sm mb-2">
+                        <li><strong>Buy Now:</strong> SL dưới đáy cục bộ <span class="lv">55K</span>, hoặc đóng lệnh khi nến 1D đóng cửa dưới Last 1D Demand <span class="lv">58,509.9</span>. R:R ≈ 1 : 2.2.</li>
+                        <li><strong>Chờ xác nhận:</strong> đợi giá phá <span class="lv">64.4K</span> (xác nhận đảo chiều tăng) rồi mới tìm điểm vào, SL <span class="lv">57.2K</span> (đáy cây retest). Chỉ vào lệnh khi R:R trên 2.</li>
+                    </ul>
+                    <p class="text-sm">Kịch bản bị vô hiệu nếu nến tuần đóng cửa dưới <span class="lv">59,458.7</span>.</p>
+                </div>
+            </section>
+
+            <!-- ===================== 2. KHUNG TUẦN ===================== -->
+            <section id="weekly">
+                <div class="section-title reveal"><span class="section-number">2</span>Khung tuần: lấy thanh khoản và bẫy phe bán</div>
+
+                <div class="reveal">
+                    <img src="qn1126_btc_1w.webp" alt="BTCUSD.P khung 1W: lấy thanh khoản dưới 57.6K, đóng cửa trên Last 1W Demand 59.4K" class="report-img" onclick="openLightbox(this)" loading="lazy">
+                    <p class="caption">BTCUSD.P · 1W · Binance. Take Liquidity 57.6K, Last 1W Demand 59.4K, 2026 Open 87.4K, 2025 Open 93.4K (Nhà Trade Học, 27/11/2026)</p>
+                </div>
+
+                <ul class="dash text-[15px] mb-6 reveal">
+                    <li><span class="tag tag-fact">Dữ kiện</span> <strong>Đáy cục bộ 57.6K</strong> hình thành từ cuối tháng 6/2026. Đây là nơi tập trung lệnh dừng lỗ của phe mua và lệnh chờ bán phá đáy của phe bán.</li>
+                    <li><span class="tag tag-fact">Dữ kiện</span> <strong>Nến tuần trước (16–22/11)</strong> đâm thủng 57.6K xuống vùng quanh 55K, nhưng <strong>rút chân và đóng cửa trên Last 1W Demand 59.4K</strong>.</li>
+                    <li><span class="tag tag-fact">Dữ kiện</span> <strong>Nến tuần hiện tại</strong> (còn khoảng 3 ngày): mở 61,143, cao nhất 64,494, thấp nhất 57,179.5, đang ở 61,566. Mức thấp của tuần này vẫn cao hơn mức thấp tuần trước.</li>
+                    <li><span class="tag tag-view">Nhận định</span> Đây là mô hình <strong>lấy thanh khoản + bẫy phe bán</strong> (liquidity sweep / seller trap). Những người bán khi giá thủng 57.6K đang bị kẹt phía dưới giá hiện tại. Dừng lỗ của họ nằm phía trên và trở thành nhiên liệu cho nhịp tăng.</li>
+                </ul>
+
+                <div class="grid md:grid-cols-2 gap-4 reveal-stagger" data-reveal>
+                    <div class="data-card border-l-4 border-l-green-500">
+                        <h4 class="font-bold mb-1 text-green-800">Điều cần thấy ở nến tuần này</h4>
+                        <p class="text-sm">Đóng cửa (sáng thứ Hai 30/11, giờ Việt Nam) <strong>trên 59.4K</strong>, lý tưởng là đóng gần nửa trên của biên độ 57.2–64.5K. Hai nến tuần liên tiếp giữ được vùng Demand sẽ củng cố đáy.</p>
+                    </div>
+                    <div class="data-card border-l-4 border-l-red-500">
+                        <h4 class="font-bold mb-1 text-red-800">Điều làm hỏng luận điểm</h4>
+                        <p class="text-sm">Nến tuần đóng cửa <strong>dưới 59.4K</strong>. Khi đó cú rút chân tuần trước chỉ là nhịp hồi kỹ thuật, và vùng quanh 55K có khả năng bị kiểm định lại.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== 3. KHUNG NGÀY ===================== -->
+            <section id="daily">
+                <div class="section-title reveal"><span class="section-number">3</span>Khung ngày: ba tín hiệu xác nhận</div>
+
+                <div class="reveal">
+                    <img src="qn1126_btc_1d.webp" alt="BTCUSD.P khung 1D: ba tín hiệu xác nhận lấy thanh khoản, xác nhận đảo chiều tại 64.4K, mục tiêu 75.5K" class="report-img" onclick="openLightbox(this)" loading="lazy">
+                    <p class="caption">BTCUSD.P · 1D · Binance. Last 1D Demand 58.5K, Last 1W Demand 59.4K, xác nhận đảo chiều 64.4K, mục tiêu tối thiểu 75.5K (Nhà Trade Học, 27/11/2026)</p>
+                </div>
+
+                <p class="text-[15px] mb-4 reveal">Trên khung ngày, hành vi lấy thanh khoản được xác nhận rõ hơn qua ba cây nến liên tiếp:</p>
+
+                <div class="space-y-4 mb-6 reveal-stagger" data-reveal>
+                    <div class="flex gap-4 items-start data-card">
+                        <span class="step-num">i</span>
+                        <div>
+                            <h4 class="font-bold text-trade-blue mb-1">Nến đục local bottom đóng tăng</h4>
+                            <p class="text-sm">Cây nến đâm thủng đáy cục bộ nhưng đóng cửa tăng, với <strong>râu dưới dài hơn 50% độ rộng cây nến</strong>. Lực bán bị hấp thụ hoàn toàn ngay trong phiên.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 items-start data-card">
+                        <span class="step-num">ii</span>
+                        <div>
+                            <h4 class="font-bold text-trade-blue mb-1">Nến tăng đóng trên High cây trước</h4>
+                            <p class="text-sm">Phiên kế tiếp tăng và đóng cửa trên đỉnh của cây nến lấy thanh khoản. Động lực mua <strong>mạnh và liên tục</strong>, không phải một cú bật đơn lẻ.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 items-start data-card">
+                        <span class="step-num">iii</span>
+                        <div>
+                            <h4 class="font-bold text-trade-blue mb-1">Nến kiểm định lại tiếp tục rút chân, đóng tăng</h4>
+                            <p class="text-sm">Giá quay xuống kiểm định vùng của cây lấy thanh khoản, lại rút chân và đóng tăng. Đây là sự <strong>bảo vệ vị thế thành công của phe mua</strong>: họ sẵn sàng mua thêm ở cùng vùng giá.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="sub-title reveal">Bản đồ giá</h3>
+                <div class="mb-4 reveal">
+                    <div class="ladder-row bg-red-50"><span class="lv text-red-700">93,422.4</span><span>2025 Open</span><span class="text-right text-xs text-gray-500">+51.9%</span></div>
+                    <div class="ladder-row bg-blue-50"><span class="lv text-blue-800">87,401.9</span><span>2026 Open</span><span class="text-right text-xs text-gray-500">+42.1%</span></div>
+                    <div class="ladder-row bg-green-50"><span class="lv text-green-700">75,500</span><span><strong>Mục tiêu tối thiểu</strong> nếu xác nhận đảo chiều</span><span class="text-right text-xs text-gray-500">+22.7%</span></div>
+                    <div class="ladder-row bg-purple-50"><span class="lv text-purple-700">64,400</span><span><strong>Xác nhận đảo chiều tăng</strong> nếu phá</span><span class="text-right text-xs text-gray-500">+4.7%</span></div>
+                    <div class="ladder-row ladder-now"><span class="lv">61,517.8</span><span><strong>Giá hiện tại</strong></span><span class="text-right text-xs text-gray-300">—</span></div>
+                    <div class="ladder-row bg-green-50"><span class="lv text-green-700">59,458.7</span><span>Last 1W Demand</span><span class="text-right text-xs text-gray-500">−3.3%</span></div>
+                    <div class="ladder-row bg-blue-50"><span class="lv text-blue-800">58,509.9</span><span>Last 1D Demand</span><span class="text-right text-xs text-gray-500">−4.9%</span></div>
+                    <div class="ladder-row bg-gray-100"><span class="lv text-gray-700">57,600</span><span>Đáy cục bộ cũ (đã bị quét)</span><span class="text-right text-xs text-gray-500">−6.4%</span></div>
+                    <div class="ladder-row bg-red-50"><span class="lv text-red-700">57,179.5</span><span>Đáy cây retest · SL lệnh chờ xác nhận</span><span class="text-right text-xs text-gray-500">−7.1%</span></div>
+                    <div class="ladder-row bg-red-50"><span class="lv text-red-700">~55,000</span><span>Đáy cục bộ mới (local bottom) · SL lệnh Buy Now</span><span class="text-right text-xs text-gray-500">≈ −10.6%</span></div>
+                </div>
+
+                <ul class="dash text-[15px] mb-2 reveal">
+                    <li><span class="tag tag-view">Nhận định</span> <strong>Vì sao 64.4K quan trọng:</strong> đây là đỉnh của nhịp bật từ đáy trên khung ngày. Phá được mốc này, giá tạo đỉnh cao hơn, cấu trúc giảm trên khung ngày bị phá vỡ. Mốc này cũng nằm sát cụm giá vốn ~64K của nhóm nắm giữ ngắn hạn mà báo cáo tháng 11 đã nêu (số liệu on-chain tại thời điểm tháng 10). Lấy lại vùng này nghĩa là nhóm đó trở lại trạng thái có lãi và bớt áp lực bán hòa vốn.</li>
+                    <li><span class="tag tag-view">Nhận định</span> <strong>Vì sao 75.5K là mục tiêu tối thiểu:</strong> đây là <strong>vùng nguyên nhân của cú sập</strong> vừa qua. Nền giá 75.5K hình thành từ giữa tháng 9. Khi nền này bị phá trong tháng 11, chuỗi bán tháo bắt đầu và đẩy giá về 55K. Một cú sập kết thúc bằng hành vi lấy thanh khoản thường kéo giá quay lại kiểm định nơi nó khởi phát: đó là vùng phe bán đã vào lệnh, và cũng là kháng cự gần nhất phía trên. Vì vậy 75.5K là đích đến <em>tối thiểu</em> nếu đáy được xác nhận. Vùng này còn trùng các mốc giá vốn 75–76K đã nêu trong báo cáo tháng 11 (giá vốn nhóm nắm giữ ngắn hạn và của Strategy, số liệu tháng 10).</li>
+                </ul>
+                <p class="text-[11px] text-gray-500 reveal">Các mốc giá vốn on-chain được trích lại từ báo cáo tháng 11 và có thể đã thay đổi; xem nguồn gốc tại mục 4B của <a href="report1126.html#btc-analysis" class="underline">báo cáo tháng</a>.</p>
+            </section>
+
+            <!-- ===================== 4. KỊCH BẢN & KẾ HOẠCH ===================== -->
+            <section id="plan">
+                <div class="section-title reveal"><span class="section-number">4</span>Kịch bản & kế hoạch</div>
+                <div class="highlight-quote reveal">"Đáy chỉ là giả thuyết cho đến khi giá phá 64.4K. Vào sớm thì chấp nhận SL rộng, vào muộn thì phải giữ được R:R trên 2."</div>
+
+                <h3 class="sub-title reveal">A. Hai kịch bản</h3>
+                <div class="grid md:grid-cols-2 gap-4 mb-6 reveal-stagger" data-reveal>
+                    <div class="border-l-4 border-green-500 pl-4">
+                        <h4 class="font-bold text-green-700">Kịch bản chính: đảo chiều tăng</h4>
+                        <p class="text-sm">Giá phá 64.4K, quay lại kiểm định vùng vừa phá (như đường đi trên biểu đồ ngày), giữ được và tiếp tục tăng về <span class="lv">75,500</span>. Trên 75.5K, mục tiêu xa hơn sẽ được đánh giá lại trong báo cáo tháng 12.</p>
+                    </div>
+                    <div class="border-l-4 border-red-500 pl-4">
+                        <h4 class="font-bold text-red-700">Kịch bản thất bại</h4>
+                        <p class="text-sm">Giá không phá được 64.4K và nến ngày đóng cửa dưới <span class="lv">58,509.9</span> (Demand 1D): tín hiệu đáy suy yếu, đóng lệnh Buy Now. Nến tuần đóng dưới <span class="lv">59,458.7</span> (Demand 1W): <strong>hủy luận điểm đáy trung hạn</strong>, chuyển về trung lập và chờ vùng quanh 55K.</p>
+                    </div>
+                </div>
+
+                <h3 class="sub-title reveal">B. Kế hoạch giao dịch tham khảo</h3>
+                <div class="grid md:grid-cols-2 gap-4 mb-4 reveal-stagger" data-reveal>
+                    <div class="plan-card">
+                        <div class="px-4 py-2 bg-amber-500 text-white flex justify-between items-center"><span class="font-black text-sm uppercase">Phương án 1 · Buy Now</span><span class="text-xs font-bold bg-white/20 px-2 rounded">Rủi ro ≤ 1%</span></div>
+                        <div class="p-4 text-sm grid grid-cols-2 gap-y-2">
+                            <span class="text-gray-500">Vào lệnh Buy</span><span class="lv text-right">Giá hiện tại (~61,500)</span>
+                            <span class="text-gray-500">Dừng lỗ (SL)</span><span class="lv text-right text-red-600">Dưới đáy 55K</span>
+                            <span class="text-gray-500">Hoặc đóng lệnh khi</span><span class="text-right font-bold text-red-600">Nến 1D đóng &lt; 58,509.9</span>
+                            <span class="text-gray-500">Chốt lời</span><span class="lv text-right text-green-700">75,500</span>
+                            <span class="text-gray-500">R:R</span><span class="lv text-right">≈ 1 : 2.2</span>
+                            <p class="col-span-2 text-xs text-gray-500 mt-1">SL cứng đặt dưới đáy cục bộ 55K (local bottom của cú quét thanh khoản). SL mềm: chủ động đóng lệnh nếu nến 1D đóng cửa dưới Last 1D Demand, không cần chờ giá về 55K. SL rộng (~10% từ giá vào) nên <strong>khối lượng phải nhỏ</strong> tương ứng.</p>
+                        </div>
+                    </div>
+                    <div class="plan-card">
+                        <div class="px-4 py-2 bg-green-600 text-white flex justify-between items-center"><span class="font-black text-sm uppercase">Phương án 2 · Chờ xác nhận</span><span class="text-xs font-bold bg-white/20 px-2 rounded">Rủi ro ≤ 1%</span></div>
+                        <div class="p-4 text-sm grid grid-cols-2 gap-y-2">
+                            <span class="text-gray-500">Điều kiện</span><span class="text-right font-bold">Phá 64.4K (xác nhận tăng)</span>
+                            <span class="text-gray-500">Vào lệnh Buy</span><span class="lv text-right">Tìm điểm vào ≤ 63,200</span>
+                            <span class="text-gray-500">Dừng lỗ (SL)</span><span class="lv text-right text-red-600">57.2K (đáy retest)</span>
+                            <span class="text-gray-500">Chốt lời</span><span class="lv text-right text-green-700">75,500</span>
+                            <span class="text-gray-500">R:R</span><span class="lv text-right">Bắt buộc &gt; 1 : 2</span>
+                            <p class="col-span-2 text-xs text-gray-500 mt-1">SL đặt dưới đáy cây retest (57,179.5). Với SL này, giá vào phải <strong>không cao hơn ~63,200</strong> thì R:R mới đạt trên 2. Nếu giá phá 64.4K rồi chạy thẳng, không hồi về vùng này, <strong>bỏ qua lệnh, không đuổi giá</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-[11px] text-gray-500 mb-6 reveal">R:R của Phương án 1 tính từ giá hiện tại đến mục tiêu 75,500 với SL dưới 55K. Mức giá vào tối đa của Phương án 2 do Nhà Trade Học tự tính từ điều kiện R:R ≥ 2. Tham chiếu BTCUSD.P (Binance); chênh lệch giá giữa các sàn và giữa hợp đồng USD-M / COIN-M có thể làm mức khớp lệnh thực tế khác đi.</p>
+
+                <h3 class="sub-title reveal">C. Quy tắc quản trị rủi ro</h3>
+                <ul class="dash text-[15px] mb-4 reveal">
+                    <li><strong>Vị thế bán còn lại từ báo cáo tháng 11:</strong> mục tiêu 67K đã đạt. Phần còn giữ nên đóng, hoặc ít nhất dời SL xuống trên 64.4K.</li>
+                    <li><strong>Mỗi lệnh rủi ro ≤ 1% tài khoản.</strong> Khoảng cách SL của hai phương án khác nhau nhiều, nên khối lượng phải tính riêng cho từng lệnh theo công thức tại mục 5B của <a href="report1126.html#plan" class="underline font-bold text-trade-blue">báo cáo tháng 11</a>.</li>
+                    <li><strong>Đòn bẩy thực tế ≤ 3x.</strong> Chốt 50% khi giá đi được một nửa quãng đường đến mục tiêu và dời SL về hòa vốn.</li>
+                    <li><strong>Người nắm giữ dài hạn:</strong> vùng 58.5–61K là vùng có thể tích lũy thêm theo kế hoạch DCA, với điều kiện chấp nhận kịch bản thất bại.</li>
+                </ul>
+                <p class="text-sm text-gray-600 mb-2 reveal"><i class="fa-solid fa-triangle-exclamation text-amber-500 mr-1"></i> Hôm nay (27/11) có đáo hạn quyền chọn BTC tháng 11 trên Deribit, như đã lưu ý trong lịch sự kiện của báo cáo tháng. Biến động quanh giờ đáo hạn có thể tạo râu nến giả; ưu tiên chờ giá đóng cửa.</p>
+            </section>
+
+            <!-- Share + nav -->
+            <div class="mt-14 pt-8 border-t border-gray-200 text-center">
+                <p class="text-xs font-bold uppercase tracking-widest text-gray-500 mb-4">Chia sẻ Quick Note</p>
+                <div class="flex justify-center gap-4">
+                    <button onclick="window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(window.location.href), '_blank')" class="w-12 h-12 flex items-center justify-center border-2 border-trade-blue shadow-[4px_4px_0px_0px_#00167c] hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px] transition-all bg-white" title="Share on Facebook"><i class="fa-brands fa-facebook-f text-xl text-trade-blue"></i></button>
+                    <button onclick="window.open('https://twitter.com/intent/tweet?url='+encodeURIComponent(window.location.href), '_blank')" class="w-12 h-12 flex items-center justify-center border-2 border-trade-blue shadow-[4px_4px_0px_0px_#00167c] hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px] transition-all bg-white" title="Share on X"><i class="fa-brands fa-x-twitter text-xl text-trade-blue"></i></button>
+                    <button onclick="window.open('https://t.me/share/url?url='+encodeURIComponent(window.location.href), '_blank')" class="w-12 h-12 flex items-center justify-center border-2 border-trade-blue shadow-[4px_4px_0px_0px_#00167c] hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px] transition-all bg-white" title="Share on Telegram"><i class="fa-brands fa-telegram text-xl text-trade-blue"></i></button>
+                    <button id="copy-link" class="w-12 h-12 flex items-center justify-center border-2 border-trade-blue shadow-[4px_4px_0px_0px_#00167c] hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px] transition-all bg-white" title="Copy Link"><i class="fa-solid fa-link text-xl text-trade-blue"></i></button>
+                </div>
+                <div class="mt-8 flex flex-col sm:flex-row gap-3 text-left">
+                    <a href="report1126.html" class="flex-1 border border-gray-200 rounded-lg p-4 hover:border-trade-blue transition-colors group">
+                        <span class="text-[11px] uppercase text-gray-400 font-bold"><i class="fa-solid fa-arrow-left mr-1 group-hover:-translate-x-1 transition-transform"></i> Báo cáo gốc</span>
+                        <span class="block font-bold text-trade-blue">Báo cáo chiến lược Vàng & Bitcoin, tháng 11/2026</span>
+                    </a>
+                    <a href="kien-thuc.html#latest-posts" class="flex-1 border border-gray-200 rounded-lg p-4 hover:border-trade-blue transition-colors">
+                        <span class="text-[11px] uppercase text-gray-400 font-bold">Thư viện</span>
+                        <span class="block font-bold text-trade-blue">Xem tất cả bài viết & báo cáo <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Disclaimer -->
+        <div class="text-center text-gray-500 text-xs max-w-2xl mx-auto pb-12">
+            <p class="font-bold uppercase mb-2">Tuyên bố miễn trừ trách nhiệm (Disclaimer)</p>
+            <p>Quick Note này chỉ có mục đích tham khảo và giáo dục. Đây không phải lời khuyên hay khuyến nghị đầu tư. Các kịch bản và vùng giá là quan điểm phân tích của Nhà Trade Học tại thời điểm phát hành và có thể thay đổi. Giao dịch có đòn bẩy (CFD, hợp đồng tương lai, crypto) có rủi ro mất vốn cao; nhà đầu tư tự chịu trách nhiệm về quyết định giao dịch của mình.</p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#000d4a] border-t border-white/10 pt-24 pb-12 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div class="lg:col-span-2 pr-8">
+                    <div class="flex items-center gap-3 mb-8"><span class="font-extrabold text-2xl tracking-wider uppercase text-white">Nhà Trade Học</span></div>
+                    <p class="text-gray-400 mb-8 leading-relaxed max-w-md text-sm border-l border-white/20 pl-4">Chúng tôi không hứa hẹn làm giàu nhanh chóng. Chúng tôi cung cấp kiến thức chuẩn, công cụ đúng và tư duy kỷ luật.</p>
+                    <div class="flex space-x-4">
+                        <a href="https://www.facebook.com/cosmic.prophet259/" target="_blank" class="w-12 h-12 border border-white/20 flex items-center justify-center text-white hover:border-trade-yellow hover:text-trade-blue hover:bg-trade-yellow transition-all duration-300"><i class="fa-brands fa-facebook-f text-lg"></i></a>
+                        <a href="https://www.tiktok.com/@nha_trade_hoc_academy" target="_blank" class="w-12 h-12 border border-white/20 flex items-center justify-center text-white hover:border-trade-yellow hover:text-trade-blue hover:bg-trade-yellow transition-all duration-300"><i class="fa-brands fa-tiktok text-lg"></i></a>
+                        <a href="https://www.youtube.com/@NhaTradeHoc" target="_blank" class="w-12 h-12 border border-white/20 flex items-center justify-center text-white hover:border-trade-yellow hover:text-trade-blue hover:bg-trade-yellow transition-all duration-300"><i class="fa-brands fa-youtube text-lg"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white font-black uppercase tracking-widest mb-8 text-lg">Liên kết</h4>
+                    <ul class="space-y-4 text-sm text-gray-400">
+                        <li><a href="index.html#hoan-phi" class="text-gray-400 hover:text-trade-yellow transition-colors text-sm font-medium">Cơ chế hoàn phí</a></li>
+                        <li><a href="index.html#khoa-hoc" class="text-gray-400 hover:text-trade-yellow transition-colors text-sm font-medium">Khóa học thực chiến</a></li>
+                        <li><a href="index.html#cong-dong" class="text-gray-400 hover:text-trade-yellow transition-colors text-sm font-medium">Cộng đồng Telegram</a></li>
+                        <li><a href="kien-thuc.html" class="text-gray-400 hover:text-trade-yellow transition-colors text-sm font-medium">Thư viện kiến thức</a></li>
+                        <li><a href="dieu-khoan.html" class="text-gray-400 hover:text-trade-yellow transition-colors text-sm font-medium">Điều khoản sử dụng</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-black uppercase tracking-widest mb-8 text-lg">Liên hệ</h4>
+                    <ul class="space-y-4 text-sm text-gray-400">
+                        <li class="flex items-start"><i class="fa-solid fa-envelope mt-1 mr-3 text-trade-yellow"></i>contact.nhatradehoc@gmail.com</li>
+                        <li class="flex items-start"><i class="fa-solid fa-location-dot mt-1 mr-3 text-trade-yellow"></i>Hà Nội, Việt Nam</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center opacity-50 hover:opacity-100 transition-opacity">
+                <p class="text-gray-500 text-xs mb-4 md:mb-0 uppercase tracking-widest">© 2026 Nhà Trade Học. All rights reserved.</p>
+                <p class="text-gray-600 text-xs italic">Giao dịch tài chính tiềm ẩn rủi ro.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox">
+        <div class="lightbox-close">&times;</div>
+        <img id="lightbox-img" class="lightbox-content" src="" alt="">
+    </div>
+
+    <script>
+        // ---- Lightbox ----
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        function openLightbox(el) { lightbox.style.display = 'flex'; lightboxImg.src = el.src; setTimeout(() => lightbox.classList.add('active'), 10); }
+        function closeLightbox() { lightbox.classList.remove('active'); setTimeout(() => { lightbox.style.display = 'none'; }, 300); }
+        document.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape' && lightbox.style.display === 'flex') closeLightbox(); });
+
+        // ---- Copy link ----
+        document.getElementById('copy-link').addEventListener('click', function () {
+            const btn = this;
+            const done = () => { btn.innerHTML = '<i class="fa-solid fa-check text-xl text-green-600"></i>'; setTimeout(() => btn.innerHTML = '<i class="fa-solid fa-link text-xl text-trade-blue"></i>', 1500); };
+            try { navigator.clipboard.writeText(window.location.href).then(done, done); } catch (e) { done(); }
+        });
+
+        // ---- Reading progress ----
+        const progress = document.getElementById('progress');
+        const onScroll = () => {
+            const h = document.documentElement;
+            const max = h.scrollHeight - h.clientHeight;
+            progress.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+        };
+        document.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+        // ---- Count-up numbers ----
+        function countUp(el) {
+            const to = parseFloat(el.dataset.to), dec = parseInt(el.dataset.dec || '0', 10), sep = el.dataset.sep === '1';
+            const fmt = v => sep ? v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) : v.toFixed(dec);
+            const dur = 1300, t0 = performance.now();
+            const step = now => {
+                const p = Math.min((now - t0) / dur, 1), eased = 1 - Math.pow(1 - p, 3);
+                el.textContent = fmt(to * eased);
+                if (p < 1) requestAnimationFrame(step); else el.textContent = fmt(to);
+            };
+            requestAnimationFrame(step);
+        }
+
+        // ---- Scroll reveal ----
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const targets = document.querySelectorAll('.reveal, .reveal-stagger, [data-reveal]');
+        if ('IntersectionObserver' in window && !reduce) {
+            const io = new IntersectionObserver(entries => {
+                entries.forEach(en => {
+                    if (!en.isIntersecting) return;
+                    en.target.classList.add('in');
+                    en.target.querySelectorAll('.countup').forEach(countUp);
+                    io.unobserve(en.target);
+                });
+            }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+            targets.forEach(t => io.observe(t));
+        } else {
+            targets.forEach(t => t.classList.add('in'));
+        }
+
+        // ---- Active chip in section nav ----
+        const chips = document.querySelectorAll('.chip-nav a');
+        const sections = [...chips].map(c => document.querySelector(c.getAttribute('href')));
+        if ('IntersectionObserver' in window) {
+            const so = new IntersectionObserver(entries => {
+                entries.forEach(en => {
+                    if (!en.isIntersecting) return;
+                    if (document.querySelector('.chip-nav a.active')?.getAttribute('href') === '#' + en.target.id) return;
+                    chips.forEach(c => c.classList.toggle('active', c.getAttribute('href') === '#' + en.target.id));
+                    const active = document.querySelector('.chip-nav a.active');
+                    const bar = document.querySelector('.chip-nav');
+                    if (active && bar.scrollWidth > bar.clientWidth) {
+                        bar.scrollTo({ left: active.offsetLeft - (bar.clientWidth - active.offsetWidth) / 2, behavior: 'smooth' });
+                    }
+                });
+            }, { rootMargin: '-45% 0px -50% 0px' });
+            sections.forEach(s => s && so.observe(s));
+        }
+    </script>
+    <script data-nth-header-js>(function(){var b=document.getElementById('mobile-menu-btn'),m=document.getElementById('mobile-menu');if(!b||!m)return;b.addEventListener('click',function(){var h=m.classList.toggle('hidden');b.setAttribute('aria-expanded',String(!h));});m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){m.classList.add('hidden');b.setAttribute('aria-expanded','false');});});})();</script>
+</body>
+</html>
